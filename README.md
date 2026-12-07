@@ -1,2 +1,1 @@
-# chubb-training-soham
-Daily assignment files
+A repo for daily assignment submissions of chubb training.
