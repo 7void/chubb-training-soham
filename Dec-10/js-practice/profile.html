@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soham Bhattacharyya | Profile</title>
+
+    <style>
+        :root {
+            --background: #f4f6fa;
+            --surface: #ffffff;
+            --text: #172033;
+            --muted: #526078;
+            --accent: #244ab5;
+            --border: #dce3ee;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+        }
+
+        .profile {
+            max-width: 860px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 32px;
+            background: #17294a;
+            color: #ffffff;
+            border-radius: 14px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: clamp(1.8rem, 5vw, 2.6rem);
+            line-height: 1.15;
+        }
+
+        .role {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .affiliation {
+            margin: 4px 0 0;
+            color: #d9e4f8;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid #536482;
+        }
+
+        nav a {
+            padding: 4px 0;
+            color: #e1ebff;
+            text-decoration: none;
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        section {
+            margin-top: 16px;
+            padding: 24px 32px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            scroll-margin-top: 16px;
+        }
+
+        h2 {
+            margin: 0 0 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        h3 {
+            margin: 0 0 4px;
+            font-size: 1.05rem;
+        }
+
+        p {
+            margin: 0 0 10px;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 22px;
+        }
+
+        li + li {
+            margin-top: 4px;
+        }
+
+        article + article {
+            margin-top: 18px;
+        }
+
+        .date {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+        @media (max-width: 520px) {
+            .profile {
+                margin: 16px auto;
+                padding: 0 12px;
+            }
+
+            header,
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile">
+        <header>
+            <h1>Soham Bhattacharyya</h1>
+            <p class="role">Computer Science and Engineering Student</p>
+            <p class="affiliation">VIT Chennai · Chubb TAP Participant</p>
+
+            <nav aria-label="Profile sections">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            <section id="about">
+                <h2>Professional Summary</h2>
+                <p>
+                    I am a Computer Science and Engineering undergraduate at VIT Chennai.
+                    I build full-stack web applications and have worked on machine learning
+                    projects in EEG biometrics and medical imaging.
+                </p>
+            </section>
+
+            <section id="skills">
+                <h2>Technical Skills</h2>
+                <ul>
+                    <li>Python, C++, Java, JavaScript, and TypeScript</li>
+                    <li>HTML, CSS, React, and Next.js</li>
+                    <li>Node.js, Flask, and REST APIs</li>
+                    <li>PostgreSQL, MongoDB, Redis, and Firebase</li>
+                    <li>React Native and Flutter</li>
+                    <li>PyTorch and scikit-learn</li>
+                    <li>Git and GitHub</li>
+                </ul>
+            </section>
+
+            <section id="experience">
+                <h2>Professional Experience</h2>
+
+                <article>
+                    <h3>Chubb TAP Participant</h3>
+                    <p>Assigned to the .NET and Angular training track.</p>
+                </article>
+
+                <article>
+                    <h3>SRIP Research Intern</h3>
+                    <p class="date">May–July 2026</p>
+                    <p>
+                        Evaluated cross-paradigm EEG biometrics on the ERP CORE,
+                        EEGMMIDB, and MPI-LEMON datasets. Achieved 96.01% rank-1
+                        identification accuracy on ERP CORE.
+                    </p>
+                </article>
+            </section>
+
+            <section id="projects">
+                <h2>Selected Projects</h2>
+
+                <article>
+                    <h3>distribut.io</h3>
+                    <p>
+                        Built a tool that ranks over 50 Indian cities for a product
+                        based on a plain-language description.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>TripSentry</h3>
+                    <p>
+                        Developed a tourist safety platform with geofencing,
+                        emergency alerts, and QR-based tourist identification.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>SynapseScan</h3>
+                    <p>
+                        Built an ovarian cancer image classifier that achieved 94%
+                        accuracy and a macro F1 score of 0.91 on a 23,200-image test set.
+                    </p>
+                </article>
+            </section>
+
+            <section id="education">
+                <h2>Education</h2>
+                <h3>Vellore Institute of Technology, Chennai</h3>
+                <p>B.Tech in Computer Science and Engineering</p>
+            </section>
+
+            <section id="contact">
+                <h2>Contact</h2>
+                <p>GitHub: <a href="https://github.com/7void">7void</a></p>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
