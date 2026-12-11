@@ -1,0 +1,10 @@
+<h1>Calculator</h1>
+
+<p>Numbers: {{ firstNumber }} and {{ secondNumber }}</p>
+
+<button type="button" (click)="add()">Add</button>
+<button type="button" (click)="multiply()">Multiply</button>
+<button type="button" (click)="divide()">Divide</button>
+<button type="button" (click)="subtract()">Subtract</button>
+
+<p aria-live="polite">Result: {{ result ?? 'Choose an operation' }}</p>
