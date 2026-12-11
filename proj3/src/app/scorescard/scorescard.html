@@ -1,0 +1,38 @@
+<main class="scorescard">
+  <h1>Student Marks Management</h1>
+
+  <section class="panel">
+    <h2>Parent Component – Result Summary</h2>
+
+    <dl class="summary">
+      <dt>Student Name</dt>
+      <dd>{{ studentName }}</dd>
+
+      <dt>Total Marks</dt>
+      <dd><strong>{{ totalMarks() }} / {{ maximumMarks() }}</strong></dd>
+
+      <dt>Percentage</dt>
+      <dd><strong>{{ percentage() | number:'1.2-2' }}%</strong></dd>
+
+      <dt>Result</dt>
+      <dd class="result" [class.failed]="!passed()">
+        {{ passed() ? 'PASS' : 'FAIL' }}
+      </dd>
+    </dl>
+  </section>
+
+  <div class="bindings" aria-hidden="true">
+    <span><b class="input-arrow">↓</b> input()</span>
+    <span><b class="output-arrow">↑</b> output()</span>
+  </div>
+
+  <section class="panel">
+    <h2>Child Component – Update Marks</h2>
+
+    <app-marks-editor
+      [marks]="marks()"
+      (marksChange)="marks.set($event)"
+      (resetMarks)="marks.set(initialMarks)"
+    ></app-marks-editor>
+  </section>
+</main>
