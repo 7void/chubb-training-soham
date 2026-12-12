@@ -1,0 +1,107 @@
+<div class="container">
+
+  <section class="hero">
+
+    <div class="hero-content">
+      <p class="sale-label">THE BIG SHOPPING FESTIVAL</p>
+
+      <h1>Big deals.<br>Better shopping.</h1>
+
+      <p>
+        Discover the latest electronics, fashion,
+        beauty and everyday essentials.
+      </p>
+
+      <a routerLink="/products" class="btn">
+        Shop Now →
+      </a>
+    </div>
+
+    @if (products().length > 0) {
+      <img
+        [src]="products()[0].thumbnail"
+        [alt]="products()[0].title"
+      >
+    }
+
+  </section>
+
+  <section class="categories">
+
+    @for (category of categories; track category.value) {
+
+      <a
+        class="category"
+        routerLink="/products"
+        [queryParams]="{ category: category.value }"
+      >
+        <div class="category-icon">
+          {{ category.icon }}
+        </div>
+
+        <p>{{ category.name }}</p>
+      </a>
+
+    }
+
+  </section>
+
+  <div class="section-header">
+
+    <h2>Top Rated Products</h2>
+
+    <a routerLink="/products">View All →</a>
+
+  </div>
+
+  @if (loading()) {
+
+    <p class="message">Loading products...</p>
+
+  } @else if (error()) {
+
+    <p class="message">Unable to load products.</p>
+
+  } @else {
+
+    <div class="product-grid">
+
+      @for (product of products(); track product.id) {
+
+        <div class="product-card">
+
+          <img
+            [src]="product.thumbnail"
+            [alt]="product.title"
+          >
+
+          <h3>{{ product.title }}</h3>
+
+          <span class="rating">
+            {{ product.rating }} ★
+          </span>
+
+          <p class="price">
+            {{ product.price | currency:'INR':'symbol':'1.0-0' }}
+          </p>
+
+          <p class="discount">
+            {{ product.discountPercentage }}% off
+          </p>
+
+          <button
+            class="btn"
+            (click)="cartService.addToCart(product)"
+          >
+            Add to Cart
+          </button>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</div>

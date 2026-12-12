@@ -1,0 +1,51 @@
+:host {
+  display: block;
+  padding: 24px;
+  background: #383b45;
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+.table-card {
+  max-width: 760px;
+  margin: 0 auto;
+  overflow-x: auto;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 28%);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 9px 24px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  padding-block: 14px;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.details-link {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  background: #fafafa;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.details-link:hover {
+  background: #eee;
+}

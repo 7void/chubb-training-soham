@@ -1,0 +1,112 @@
+.hero {
+  background: linear-gradient(120deg, #10294d, #2059a1);
+  color: white;
+  border-radius: 15px;
+  padding: 55px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 550px;
+}
+
+.sale-label {
+  color: #ffcb45;
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin: 15px 0;
+  line-height: 1.1;
+}
+
+.hero p {
+  line-height: 1.6;
+}
+
+.hero .btn {
+  display: inline-block;
+  margin-top: 25px;
+}
+
+.hero img {
+  width: 32%;
+  max-height: 270px;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.2));
+}
+
+.categories {
+  display: flex;
+  justify-content: space-around;
+  gap: 22px;
+  background-color: white;
+  margin: 25px 0;
+  padding: 25px;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.category {
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.category-icon {
+  width: 70px;
+  height: 70px;
+  background-color: #f0f5ff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  margin: 0 auto 10px;
+  transition: 0.2s;
+}
+
+.category:hover .category-icon {
+  transform: scale(1.1);
+  background-color: #ffe8ad;
+}
+
+.category:hover {
+  color: #2059a1;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30px 0 20px;
+}
+
+.section-header a {
+  color: #2059a1;
+  font-weight: bold;
+}
+
+@media (max-width: 650px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero img {
+    display: none;
+  }
+
+  .hero {
+    padding: 35px 25px;
+  }
+
+  .section-header h2 {
+    font-size: 20px;
+  }
+}

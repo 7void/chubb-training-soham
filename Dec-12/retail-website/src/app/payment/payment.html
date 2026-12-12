@@ -1,0 +1,130 @@
+<div class="payment-container">
+
+  @if (orderPlaced) {
+
+    <div class="panel success-box">
+
+      <div class="success-icon">✓</div>
+
+      <h2>ORDER PLACED SUCCESSFULLY</h2>
+
+      <p>Thank you for shopping with ShopSphere!</p>
+
+      <p>Order ID: {{ orderId }}</p>
+
+      <h3>
+        {{ amountPaid | currency:'INR':'symbol':'1.0-0' }}
+      </h3>
+
+      <a routerLink="/home" class="btn">
+        Continue Shopping
+      </a>
+
+    </div>
+
+  } @else if (cartService.cartCount() === 0) {
+
+    <div class="panel success-box">
+
+      <h2>Your cart is empty</h2>
+
+      <a routerLink="/products" class="btn">
+        Browse Products
+      </a>
+
+    </div>
+
+  } @else {
+
+    <div class="panel">
+
+      <h2>Payment</h2>
+
+      <div class="amount">
+
+        <p>Total Amount</p>
+
+        <h1>
+          {{ cartService.totalPrice()
+            | currency:'INR':'symbol':'1.0-0' }}
+        </h1>
+
+      </div>
+
+      <h3>Select Payment Method</h3>
+
+      <form (ngSubmit)="makePayment()">
+
+        <label class="payment-option">
+
+          <input
+            type="radio"
+            name="payment"
+            value="UPI"
+            [(ngModel)]="paymentMethod"
+          >
+
+          UPI / Google Pay / PhonePe
+
+        </label>
+
+        <label class="payment-option">
+
+          <input
+            type="radio"
+            name="payment"
+            value="Card"
+            [(ngModel)]="paymentMethod"
+          >
+
+          Credit / Debit Card
+
+        </label>
+
+        <label class="payment-option">
+
+          <input
+            type="radio"
+            name="payment"
+            value="Net Banking"
+            [(ngModel)]="paymentMethod"
+          >
+
+          Net Banking
+
+        </label>
+
+        <label class="payment-option">
+
+          <input
+            type="radio"
+            name="payment"
+            value="COD"
+            [(ngModel)]="paymentMethod"
+          >
+
+          Cash on Delivery
+
+        </label>
+
+        <button class="btn" type="submit">
+
+          @if (paymentMethod === 'COD') {
+            Place Order
+          } @else {
+            Pay Now
+          }
+
+        </button>
+
+        <p class="mock-text">
+          Demo checkout. No actual payment will be processed.
+        </p>
+
+      </form>
+
+    </div>
+
+  }
+
+</div>

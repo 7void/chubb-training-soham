@@ -1,0 +1,98 @@
+.products-layout {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 22px;
+}
+
+.sidebar {
+  background-color: white;
+  padding: 22px;
+  border-radius: 10px;
+  height: fit-content;
+}
+
+.sidebar h2 {
+  font-size: 22px;
+}
+
+.sidebar hr {
+  margin: 18px 0;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+.sidebar h3 {
+  margin-bottom: 16px;
+  font-size: 17px;
+}
+
+.sidebar label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sidebar label:hover {
+  color: #1765c1;
+}
+
+.sidebar input {
+  accent-color: #1765c1;
+}
+
+.clear-btn {
+  background-color: #edf3ff;
+  color: #1765c1;
+  padding: 12px;
+  width: 100%;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.products-section {
+  min-width: 0;
+}
+
+.results-header {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.results-header p {
+  color: #666;
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.results-header select {
+  padding: 10px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.message p {
+  margin: 15px 0;
+}
+
+@media (max-width: 800px) {
+  .products-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    max-height: 220px;
+    overflow-y: auto;
+  }
+}

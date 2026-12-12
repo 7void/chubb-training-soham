@@ -1,0 +1,46 @@
+.about-banner {
+  text-align: center;
+  padding: 65px 20px;
+  background: linear-gradient(120deg, #10294d, #2059a1);
+  color: white;
+  border-radius: 12px;
+}
+
+.about-banner h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.about-content {
+  margin: 25px 0;
+}
+
+.about-content h2 {
+  margin-bottom: 12px;
+  color: #173b66;
+}
+
+.about-content p {
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 40px;
+}
+
+.features h3 {
+  margin: 15px 0;
+}
+
+.features p {
+  color: #666;
+}

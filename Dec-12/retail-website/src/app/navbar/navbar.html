@@ -1,0 +1,45 @@
+<nav class="navbar">
+
+  <a routerLink="/home" class="logo">
+    Shop<span>Sphere</span>
+  </a>
+
+  <div class="nav-links">
+
+    <a routerLink="/home" routerLinkActive="active">
+      Home
+    </a>
+
+    <a routerLink="/products" routerLinkActive="active">
+      Products
+    </a>
+
+    <a routerLink="/about" routerLinkActive="active">
+      About Us
+    </a>
+
+    <a routerLink="/contact" routerLinkActive="active">
+      Contact Us
+    </a>
+
+  </div>
+
+  <form class="search-box" (ngSubmit)="searchProducts()">
+
+    <input
+      type="search"
+      name="search"
+      placeholder="Search for products..."
+      [(ngModel)]="searchText"
+    >
+
+    <button type="submit">Search</button>
+
+  </form>
+
+  <a routerLink="/cart" class="cart-link">
+    🛒 Cart
+    <span>{{ cartService.cartCount() }}</span>
+  </a>
+
+</nav>

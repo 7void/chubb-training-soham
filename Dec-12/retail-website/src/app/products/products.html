@@ -1,0 +1,138 @@
+<div class="container">
+
+  <div class="products-layout">
+
+    <aside class="sidebar">
+
+      <h2>Filters</h2>
+
+      <hr>
+
+      <h3>Categories</h3>
+
+      <label>
+        <input
+          type="radio"
+          name="category"
+          [checked]="selectedCategory() === ''"
+          (change)="changeCategory('')"
+        >
+        All Products
+      </label>
+
+      @for (category of categories(); track category) {
+
+        <label>
+          <input
+            type="radio"
+            name="category"
+            [checked]="selectedCategory() === category"
+            (change)="changeCategory(category)"
+          >
+
+          {{ category.split('-').join(' ') | titlecase }}
+        </label>
+
+      }
+
+      <button class="clear-btn" (click)="clearFilters()">
+        Clear Filters
+      </button>
+
+    </aside>
+
+    <section class="products-section">
+
+      <div class="results-header">
+
+        <div>
+
+          @if (searchText()) {
+            <h2>Results for "{{ searchText() }}"</h2>
+          } @else {
+            <h2>All Products</h2>
+          }
+
+          <p>{{ filteredProducts().length }} products found</p>
+
+        </div>
+
+        <select
+          [ngModel]="sortBy()"
+          (ngModelChange)="sortBy.set($event)"
+        >
+          <option value="">Sort by</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="rating">Customer Rating</option>
+        </select>
+
+      </div>
+
+      @if (loading()) {
+
+        <p class="message">Loading products...</p>
+
+      } @else if (error()) {
+
+        <p class="message">Unable to fetch products.</p>
+
+      } @else if (filteredProducts().length === 0) {
+
+        <div class="message">
+          <h2>No products found</h2>
+          <p>Try another search or clear your filters.</p>
+
+          <button class="btn" (click)="clearFilters()">
+            Show All Products
+          </button>
+        </div>
+
+      } @else {
+
+        <div class="product-grid">
+
+          @for (product of filteredProducts(); track product.id) {
+
+            <div class="product-card">
+
+              <img
+                [src]="product.thumbnail"
+                [alt]="product.title"
+                loading="lazy"
+              >
+
+              <h3>{{ product.title }}</h3>
+
+              <span class="rating">
+                {{ product.rating }} ★
+              </span>
+
+              <p class="price">
+                {{ product.price | currency:'INR':'symbol':'1.0-0' }}
+              </p>
+
+              <p class="discount">
+                {{ product.discountPercentage }}% off
+              </p>
+
+              <button
+                class="btn"
+                (click)="cartService.addToCart(product)"
+              >
+                Add to Cart
+              </button>
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    </section>
+
+  </div>
+
+</div>

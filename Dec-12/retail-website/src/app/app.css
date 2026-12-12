@@ -1,0 +1,21 @@
+main {
+  min-height: 85vh;
+}
+
+footer {
+  background-color: #131921;
+  color: white;
+  text-align: center;
+  padding: 30px;
+  margin-top: 40px;
+}
+
+footer h3 {
+  color: #ffb703;
+  margin-bottom: 8px;
+}
+
+footer p {
+  color: #b9c2ce;
+  font-size: 14px;
+}

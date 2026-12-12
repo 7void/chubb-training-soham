@@ -1,0 +1,95 @@
+.payment-container {
+  width: 92%;
+  max-width: 550px;
+  margin: 60px auto;
+}
+
+.amount {
+  background-color: #edf4ff;
+  padding: 25px;
+  border-radius: 10px;
+  margin: 25px 0;
+}
+
+.amount p {
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.amount h1 {
+  color: #173b66;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin: 15px 0;
+  cursor: pointer;
+}
+
+.payment-option:hover {
+  background-color: #f5f8ff;
+}
+
+.payment-option input {
+  accent-color: #2059a1;
+}
+
+.payment-option:has(input:checked) {
+  background-color: #edf4ff;
+  border-color: #2059a1;
+}
+
+form .btn {
+  width: 100%;
+  margin-top: 10px;
+  font-size: 17px;
+}
+
+.mock-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 13px;
+  color: #777;
+}
+
+.success-box {
+  text-align: center;
+  padding: 50px 25px;
+}
+
+.success-icon {
+  background-color: #16833b;
+  color: white;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 45px;
+  margin: 0 auto 25px;
+}
+
+.success-box h2 {
+  color: #16833b;
+  margin-bottom: 20px;
+}
+
+.success-box p {
+  color: #555;
+  margin: 12px 0;
+}
+
+.success-box h3 {
+  margin-top: 20px;
+  font-size: 26px;
+}
+
+.success-box .btn {
+  display: inline-block;
+  margin-top: 30px;
+}

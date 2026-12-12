@@ -1,0 +1,119 @@
+<div class="container">
+
+  <h1 class="section-title">Shopping Cart</h1>
+
+  @if (cartService.cartItems().length === 0) {
+
+    <div class="panel message">
+
+      <h2>Your cart is empty</h2>
+
+      <p>Add some products to get started.</p>
+
+      <a routerLink="/products" class="btn">
+        Continue Shopping
+      </a>
+
+    </div>
+
+  } @else {
+
+    <div class="cart-layout">
+
+      <div class="panel">
+
+        @for (item of cartService.cartItems(); track item.id) {
+
+          <div class="cart-item">
+
+            <img [src]="item.thumbnail" [alt]="item.title">
+
+            <div class="item-details">
+
+              <h3>{{ item.title }}</h3>
+
+              <p class="item-price">
+                {{ item.price | currency:'INR':'symbol':'1.0-0' }}
+              </p>
+
+              <div class="quantity">
+
+                <button
+                  (click)="cartService.decreaseQuantity(item.id)"
+                >
+                  −
+                </button>
+
+                <span>{{ item.quantity }}</span>
+
+                <button
+                  (click)="cartService.increaseQuantity(item.id)"
+                >
+                  +
+                </button>
+
+              </div>
+
+              <button
+                class="remove"
+                (click)="cartService.removeItem(item.id)"
+              >
+                Remove
+              </button>
+
+            </div>
+
+            <h3>
+              {{ item.price * item.quantity
+                | currency:'INR':'symbol':'1.0-0' }}
+            </h3>
+
+          </div>
+
+        }
+
+      </div>
+
+      <div class="panel summary">
+
+        <h2>Price Details</h2>
+
+        <div class="summary-row">
+          <span>Items</span>
+          <span>{{ cartService.cartCount() }}</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>
+            {{ cartService.totalPrice()
+              | currency:'INR':'symbol':'1.0-0' }}
+          </span>
+        </div>
+
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span class="free">FREE</span>
+        </div>
+
+        <hr>
+
+        <div class="summary-row total">
+          <span>Total</span>
+          <span>
+            {{ cartService.totalPrice()
+              | currency:'INR':'symbol':'1.0-0' }}
+          </span>
+        </div>
+
+        <a routerLink="/payment" class="btn">
+          Proceed to Payment
+        </a>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
